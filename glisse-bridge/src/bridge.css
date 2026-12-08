@@ -1,0 +1,207 @@
+/* Sound Beat × glisse — layout glue only. Material, controls and motion all come from glisse. */
+
+/* ---- floating surfaces that get a <Glass> behind them ---- */
+body.sb-gl:not(.sb-noglass):not(#_):not(#_) :is(#mini,#toast,#sb-err){
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
+.sbg{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;display:block}
+.sbg>.lg-glass{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;box-sizing:border-box}
+body.sb-noglass .sbg{display:none}
+
+/* ---- buttons: the original element only wraps glisse's <Button> ---- */
+body.sb-gl:not(#_):not(#_) [data-glb]{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-inline:0;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:auto!important;height:auto!important;min-width:0!important;
+  display:inline-grid!important;place-items:center;border-radius:0!important;color:inherit;overflow:visible!important}
+body.sb-gl:not(#_):not(#_) [data-glb]>:not(.sbg-bt){display:none!important}
+.sbg-bt{display:contents}
+.sbg-ic{display:inline-flex}.sbg-ic svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lg-button .sbg-ic{width:20px;height:20px}
+.sbg-tabs .sbg-ic,.lg-tab-icon .sbg-ic{width:26px;height:26px}
+.lg-menu-icon .sbg-ic{width:18px;height:18px}
+
+/* ---- tab bar ---- */
+body.sb-gl:not(.sb-noglass):not(#_):not(#_) #tabs .pillnav{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.sb-gl:not(#_):not(#_) #tabs .pillnav>button,body.sb-gl:not(#_):not(#_) #tabs .pillnav>#liq,body.sb-gl:not(#_):not(#_) #tabs .pillnav>#lens{
+  position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden}
+.sbg-tabs{flex:1;min-width:0;display:flex}
+.sbg-tabs>*{flex:1;min-width:0}
+.sbg-tabs .lg-tab-bar{--lg-tab-width:var(--sbg-tw,72px)}
+
+
+/* ---- search page ---- */
+.sbox.sbg-box{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;display:block}
+.sbox.sbg-box>:not(.sbg-search){display:none!important}
+.sbg-search{display:block;width:100%}
+
+/* ---- sheet / modal / dialog / menu ---- */
+body.sb-gl:not(#_):not(#_) #scrim{display:none!important}
+body.sb-gl:not(#_):not(#_)>#sheet{display:none!important}
+body.sb-gl:not(#_):not(#_) dialog #sheet{position:static!important;transform:none!important;left:auto;right:auto;bottom:auto;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  padding:6px 4px 10px;max-height:min(70vh,640px);overflow-y:auto;border-radius:0;outline:none!important}
+body.sb-gl:not(#_):not(#_) #sheet:focus,body.sb-gl:not(#_):not(#_) #sheet:focus-visible{outline:none!important}
+dialog.lg-sheet,dialog.lg-dialog{z-index:70}
+/* the Menu opens from the ⋯ that was pressed; its own trigger stays invisible */
+.sbg-menuhost .lg-menu>.lg-button,.sbg-menuhost .lg-menu>button{opacity:0;pointer-events:none}
+.sbg-menuhost .lg-menu{display:block;width:100%;height:100%}
+
+/* ---- settings controls live inside the original element ---- */
+.sbg-src>:not(.sbg-sw):not(.sbg-seg):not(.sbg-sl){display:none!important}
+input.sbg-src{display:none!important}
+.sbg-sw{display:inline-flex;flex:none}
+.sbg-sl{display:flex;flex:1;min-width:120px;align-items:center}
+.sbg-sl>*{width:100%}
+.sbg-seg{display:flex;width:100%}
+.sbg-seg>*{width:100%}
+label.sw.sbg-src{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;padding:0!important;display:inline-flex!important}
+.seg.sbg-src{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:block!important}
+.sb-row.col .sbg-seg{margin-top:8px}
+
+
+/* kill the legacy rim / sheen pseudo-elements on elements glisse now draws */
+body.sb-gl:not(#_):not(#_) [data-glb]::before,body.sb-gl:not(#_):not(#_) [data-glb]::after{display:none!important}
+body.sb-gl:not(#_):not(#_) [data-glb]{outline:0!important;filter:none!important}
+
+/* the app styles `.seg button`; glisse's own buttons live inside .seg now, so give them back to glisse */
+.sbg-seg .lg-tab,.sbg-seg .lg-tab-copy{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+  color:var(--lg-segment-label)!important;flex:none!important;font-weight:inherit;border-radius:calc(var(--lg-tab-height)/2)!important;opacity:1!important}
+.sbg-seg .lg-tab[data-selected]{font-weight:600}
+.sbg-seg .lg-tab-face{color:inherit!important}
+.sbg-seg .lg-tab-bar-glass{background-color:var(--lg-field-glass)}
+.sbg-seg .lg-segmented{--lg-tab-width:var(--sbg-tw,84px);width:100%}
+
+/* ===== v3: sliders — glisse draws the only bar; the app's own range styling must not paint a 2nd one ===== */
+.lg-slider input[type=range]:not(#_):not(#_){height:40px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+  background:transparent!important;transform:none!important;transition:none!important;box-shadow:none!important;border:0!important;accent-color:auto!important}
+.lg-slider input[type=range]:not(#_):not(#_)::-webkit-slider-runnable-track{height:6px!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+.lg-slider input[type=range]:not(#_):not(#_)::-webkit-slider-thumb{width:36px!important;height:40px!important;margin-top:-17px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:0!important}
+.sbg-sl{display:flex;flex:1;min-width:120px;align-items:center}
+.sbg-sl,.sbg-slw{width:100%}
+.seek .sbg-sl,.vol .sbg-sl{--lg-fill:rgba(255,255,255,.95);--lg-rail:rgba(255,255,255,.26)}
+.seek,.vol{touch-action:pan-y}
+.seek .lg-slider,.vol .lg-slider{height:34px}
+.sb-row .sbg-sl{flex:1;min-width:40%}
+
+/* ===== Toolbar replaces the page headers ===== */
+.hd[data-glb]>:not([data-sbg]){display:none!important}
+.hd[data-glb]{display:block!important;padding-block:0!important}
+.sbg-tb{display:block}
+.sbg-tb .lg-toolbar{width:100%;background:none!important;border:0!important;box-shadow:none!important;padding-inline:0!important}
+.sbg-lead,.sbg-lead h1{display:flex;align-items:center;gap:10px;margin:0}
+.sbg-lead .logo{width:34px;height:34px;border-radius:9px}
+
+/* ===== Sidebar drawer ===== */
+.sbg-sbprov{display:contents!important}
+.sbg-sbhead{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:18px}
+.sbg-sbhead img{width:30px;height:30px;border-radius:8px}
+
+/* ===== sheet specials / scroll ===== */
+#sheet[data-glc]{display:none!important}
+.sbg-special{padding:6px 4px 12px}
+.sbg-sh-title{font-size:13px;opacity:.65;text-align:center;margin:2px 0 14px}
+.sbg-unit{opacity:.6;font-size:12px;text-align:center;margin-top:8px}
+.sbg-sheetscroll{margin:0 -4px}
+body.sb-gl:not(#_):not(#_) dialog #sheet{max-height:none!important;overflow:visible!important}
+
+/* ===== small things ===== */
+.sbg-mprog{position:absolute;left:16px;right:16px;bottom:2px;pointer-events:none;z-index:2}
+.sbg-hasprog>#mProg{display:none!important}
+.sbg-spin{display:inline-flex;vertical-align:middle;margin-inline-end:8px}
+.sbg-ck{display:inline-flex;flex:none}
+.sbg-sel{display:block;width:100%}
+.sbg-sel>*{width:100%}
+label.sw.sbg-src:has(.sbg-ck),.sbg-ck{background:none}
+.sbg-ctxhost{position:fixed;inset:0;pointer-events:none;z-index:79}
+.sbg-ctxhost>*{position:absolute;inset:0;pointer-events:none}
+.lg-toolbar .sbg-ic,.lg-sidebar .sbg-ic{width:20px;height:20px}
+.sbg-lead,.sbg-lead h1{white-space:nowrap}
+.sbg-lead h1{font-size:28px;line-height:1.1}
+.lg-toolbar{min-height:44px;gap:8px}
+.sbg-sbi{display:inline-flex;width:20px;height:20px;flex:none}.sbg-sbi svg{width:100%;height:100%}
+.lg-sidebar,.lg-sidebar-scrim{z-index:95!important}
+
+/* ===== v4.9 fixes ===== */
+/* seek bar: flat, plain bar (no glass thumb) */
+.seek .lg-slider .lg-slider-thumb{display:none!important}
+.seek .lg-slider .lg-slider-track{inset:0 0!important;margin:auto 0!important;height:4px!important;border-radius:2px!important;transition:none!important}
+.seek .lg-slider .lg-slider-fill{width:calc(100% * var(--lg-progress,0))!important;border-radius:2px!important;box-shadow:none!important}
+/* mini player progress: hair-thin */
+.sbg-mprog .lg-progress{height:1.5px!important;max-width:none!important;border-radius:1px!important;border:0!important}
+.sbg-mprog{bottom:1px!important}
+/* collapsed tab bar: the mini player gets the same glass as the round buttons */
+#mini .sbg>.lg-glass{transition:background-color .45s ease}
+body.sb-min #mini .sbg>.lg-glass{--lg-glass:var(--lg-field-glass);--lg-glass-active:var(--lg-field-glass-active);--lg-saturate:var(--lg-field-saturate);--lg-gain:var(--lg-field-gain);--lg-rim-shine:var(--lg-field-shine);--lg-rim-lit:along;--lg-blur:18px;
+  box-shadow:inset 0 4px 10px var(--lg-field-inner),0 0 0 .5px var(--lg-field-outline),1.5px 0 0 -.5px var(--lg-field-shade),-1.5px 0 0 -.5px var(--lg-field-shade),0 1px 3px var(--lg-drop)}
+/* switches: track and fill are one background of the same size */
+.sbg-sw .lg-switch .lg-switch-track,.sbg-sw .lg-switch .lg-switch-fill{inset:0!important;width:auto!important;height:auto!important;margin:0!important;border-radius:999px!important}
+.sbg-sw .lg-switch .lg-switch-fill{transition:opacity .28s ease}
+.sbg-sw,.sbg-sw .lg-switch{background:none!important;box-shadow:none!important;outline:0!important}
+/* drawer header */
+.sbg-sbhead .lg-button{flex:none}
+
+/* ===== three-dot menu: card like the reference ===== */
+.lg-menu-card:not(#_){width:260px;border-radius:28px}
+.lg-menu-card .lg-menu-surface.lg-glass{--lg-blur:26px;--lg-glass:color-mix(in srgb,var(--sb-cover,#2a2a33) 40%,rgb(24 24 28 / .6))}
+.lg-menu-content{padding:8px 6px!important}
+.lg-menu-item{min-height:42px;padding:8px 16px!important;border-radius:20px!important;font-size:15px;gap:14px!important}
+.lg-menu-content>button.lg-menu-item:first-of-type{flex-direction:column;justify-content:center;gap:4px!important;min-height:64px;font-size:12px}
+.lg-menu-separator{margin:4px 14px!important;border-top-width:1px!important}
+
+/* ===== v4.9b ===== */
+/* header: own row, buttons on the right, standard side padding */
+.hd[data-glb]{padding-inline:22px!important}
+.sbg-hdrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%}
+.sbg-hdl{display:flex;align-items:center;gap:10px;min-width:0}
+.sbg-hdr{display:flex;align-items:center;gap:10px;flex:none;margin-inline-start:auto}
+.sbg-lead>*{gap:14px!important}
+/* collapsed bar: fixed widths so the mini player never leaves the screen */
+
+
+
+
+/* lyrics offset */
+.sbg-offval{font-size:34px;font-weight:700;text-align:center;margin:6px 0 14px}
+.sbg-offbtns{display:flex;gap:10px;justify-content:center}
+/* light three-dot menu */
+.sbg-lmwrap{position:fixed;inset:0;z-index:90}
+.sbg-lm{position:fixed;overflow-y:auto;border-radius:22px;padding:6px;box-sizing:border-box;color:#fff;overscroll-behavior:contain;
+  background:color-mix(in srgb,var(--sb-cover,#2a2a33) 30%,rgb(26 26 30 / .84));
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 0 0 .5px rgb(255 255 255 / .14),0 10px 30px rgb(0 0 0 / .35);
+  transform-origin:top left;animation:sbLmIn .16s cubic-bezier(.2,.8,.2,1) both}
+.sbg-lm.r{transform-origin:top right}.sbg-lm.up{transform-origin:bottom left}.sbg-lm.up.r{transform-origin:bottom right}
+@keyframes sbLmIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.sbg-lm-it{display:flex;align-items:center;gap:11px;width:100%;min-height:38px;padding:7px 12px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sbg-lm-it:active{background:rgb(255 255 255 / .14)}
+.sbg-lm-it.dz{color:#ff6b66}
+.sbg-lm-ic{display:inline-flex;width:18px;height:18px;flex:none}
+.sbg-lm-ic .sbg-ic{width:18px;height:18px}
+.sbg-lm-it.first{flex-direction:column;justify-content:center;gap:3px;min-height:54px;font-size:11.5px}
+.sbg-lm-sep{height:1px;margin:3px 10px;background:rgb(255 255 255 / .14)}
+body.sb-light .sbg-lm{background:rgb(250 250 252 / .9);color:#111}
+body.sb-light .sbg-lm-it:active{background:rgb(0 0 0 / .08)}
+body.sb-light .sbg-lm-sep{background:rgb(0 0 0 / .12)}
+
+/* ===== v4.9c ===== */
+body.sb-gl:not(#_):not(#_) .hd[data-glb]{padding-inline:22px!important}
+body.sb-gl:not(#_):not(#_) .sbox.sbg-box{padding-inline:22px!important;box-sizing:border-box}
+.sbg-lmwrap.out{pointer-events:none}
+.sbg-lm{animation:sbLmIn .24s cubic-bezier(.2,.9,.25,1.12) both!important}
+.sbg-lmwrap.out .sbg-lm{animation:sbLmOut .16s cubic-bezier(.4,0,1,1) both!important}
+@keyframes sbLmIn{from{opacity:0;transform:scale(.86) translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes sbLmOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.9)}}
+
+/* ===== v4.9d ===== */
+body.sb-min #tabs .pillnav{width:64px!important;min-width:64px!important;flex:none!important;height:64px!important;padding:0!important}
+body.sb-min .sbg-tabs{width:64px;flex:none}
+.sbg-minbtn{display:grid;place-items:center;width:64px;height:64px}
+body.sb-min #mini{min-width:0;overflow:hidden}
+.sbg-hdr .lg-toolbar{margin:0}
+.sbg-lm{animation:sbLmIn .38s cubic-bezier(.16,1,.3,1) both!important}
+.sbg-lmwrap.out .sbg-lm{animation:sbLmOut .22s cubic-bezier(.4,0,.8,.4) both!important}
+@keyframes sbLmIn{from{opacity:0;transform:scale(.78) translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes sbLmOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.88)}}
+.sbg-lm-it{animation:sbLmItem .42s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 22ms + 50ms)}
+@keyframes sbLmItem{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}

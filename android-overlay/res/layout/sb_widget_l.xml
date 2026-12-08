@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/sb_w_bg" android:clipToOutline="true">
+  <ImageView android:id="@+id/w_art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical" android:gravity="center_horizontal" android:paddingLeft="16dp" android:paddingRight="16dp" android:paddingBottom="12dp">
+    <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:shadowColor="#99000000" android:shadowRadius="4"/>
+    <TextView android:id="@+id/w_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#CCFFFFFF" android:textSize="13sp" android:maxLines="1" android:ellipsize="end"/>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginTop="6dp">
+      <ImageButton android:id="@+id/w_prev" android:layout_width="46dp" android:layout_height="46dp" android:padding="10dp" android:background="@null" android:scaleType="fitCenter" android:src="@drawable/sb_ic_prev"/>
+      <ImageButton android:id="@+id/w_pp" android:layout_width="58dp" android:layout_height="58dp" android:padding="8dp" android:background="@null" android:scaleType="fitCenter" android:src="@drawable/sb_ic_play"/>
+      <ImageButton android:id="@+id/w_next" android:layout_width="46dp" android:layout_height="46dp" android:padding="10dp" android:background="@null" android:scaleType="fitCenter" android:src="@drawable/sb_ic_next"/>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

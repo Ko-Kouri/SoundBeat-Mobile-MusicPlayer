@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/sb_w_bg" android:clipToOutline="true">
+  <ImageView android:id="@+id/w_art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical" android:gravity="center_horizontal" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingBottom="6dp">
+    <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:shadowColor="#99000000" android:shadowRadius="4"/>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+      <ImageButton android:id="@+id/w_prev" android:layout_width="34dp" android:layout_height="34dp" android:padding="7dp" android:background="@null" android:scaleType="fitCenter" android:src="@drawable/sb_ic_prev"/>
+      <ImageButton android:id="@+id/w_pp" android:layout_width="42dp" android:layout_height="42dp" android:padding="6dp" android:background="@null" android:scaleType="fitCenter" android:src="@drawable/sb_ic_play"/>
+      <ImageButton android:id="@+id/w_next" android:layout_width="34dp" android:layout_height="34dp" android:padding="7dp" android:background="@null" android:scaleType="fitCenter" android:src="@drawable/sb_ic_next"/>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>
